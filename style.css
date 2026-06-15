@@ -1,0 +1,270 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #e0f2fe 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.card-container {
+    padding: 20px;
+    width: 100%;
+    max-width: 500px; /* Made the card frame wider */
+    box-sizing: border-box;
+}
+
+.birthday-card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 40px;
+    box-shadow: 0 25px 60px rgba(255, 105, 180, 0.25);
+    text-align: center;
+    border: 6px solid #fffdfd;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: float 4s ease-in-out infinite;
+}
+
+.title {
+    color: #ff6b95;
+    margin: 0 0 25px 0;
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(255, 107, 149, 0.1);
+}
+
+/* BIGGER CAKE FRAME DISPLAY */
+.cake-frame {
+    position: relative;
+    width: 320px;       /* Increased size from 220px to 320px to make it BIG */
+    height: 320px;      /* Increased size from 220px to 320px */
+    border-radius: 35px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(255, 182, 193, 0.5);
+    border: 5px solid #fff0f3;
+    margin-bottom: 25px;
+    background-color: #ffffff; /* Clean background behind the transparent plushie cutout */
+}
+
+.cake-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Keeps the full plushie body and little feet completely visible without clipping */
+}
+
+/* Glowing candle aura overlay positioned perfectly near the top candle flame */
+.glow-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 49% 22%, rgba(255, 223, 89, 0.45) 0%, rgba(255, 182, 193, 0.1) 30%, transparent 60%);
+    pointer-events: none;
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.glow-effect.out {
+    opacity: 0;
+    background: transparent;
+}
+
+/* Candle + flame styles */
+.candle {
+    position: absolute;
+    top: 28px; /* subtle placement near top of cake image */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 72px;
+    display: block;
+    pointer-events: none;
+}
+.wick {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 20px;
+    background: linear-gradient(#4b3838, #2b1f1f);
+    border-radius: 3px;
+    top: 36px;
+    z-index: 4;
+}
+.flame {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 26px;
+    border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+    transition: transform 0.45s cubic-bezier(0.2,0.9,0.2,1), opacity 0.45s ease, filter 0.45s ease;
+    z-index: 2;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: flicker 900ms infinite;
+}
+
+.flame::before {
+    /* inner core */
+    content: '';
+    position: absolute;
+    inset: 4px 4px auto 4px;
+    height: 12px;
+    background: radial-gradient(circle at 50% 30%, #fffde7 0%, #fff59d 25%, #ffd54f 55%);
+    border-radius: 40% 40% 30% 30% / 60% 60% 40% 40%;
+    filter: blur(0.4px);
+}
+
+.flame::after {
+    /* outer glow */
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -6px;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, rgba(255,183,77,0.18) 0%, rgba(255,183,77,0.06) 40%, transparent 60%);
+    border-radius: 50%;
+    filter: blur(6px);
+    z-index: 1;
+}
+
+.flame {
+    background: radial-gradient(circle at 50% 30%, rgba(255,245,157,0.95) 0%, rgba(255,235,59,0.95) 22%, rgba(255,112,67,0.9) 60%);
+    box-shadow: 0 8px 20px rgba(255,140,100,0.18);
+}
+
+.flame.out {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.22) translateY(-12px) rotate(-6deg);
+    filter: blur(1px) saturate(0.6);
+}
+
+@keyframes flicker {
+    0% { transform: translateX(-50%) scaleY(1) skewX(0deg); opacity: 1; }
+    25% { transform: translateX(-50%) scaleY(1.05) skewX(-3deg); opacity: 0.98; }
+    50% { transform: translateX(-50%) scaleY(0.95) skewX(2deg); opacity: 1; }
+    75% { transform: translateX(-50%) scaleY(1.02) skewX(-1deg); opacity: 0.99; }
+    100% { transform: translateX(-50%) scaleY(1) skewX(0deg); opacity: 1; }
+}
+
+/* Smoke / puff animation for obvious extinguish */
+.smoke {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    transform: translateX(-50%) translateY(0);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 30%, rgba(200,200,200,0.95) 0%, rgba(180,180,180,0.7) 30%, rgba(180,180,180,0.4) 60%, transparent 100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.smoke.puff {
+    animation: puffUp 900ms ease-out forwards;
+}
+
+@keyframes puffUp {
+    0% { opacity: 1; transform: translateX(-50%) translateY(0) scale(0.6); filter: blur(0px); }
+    40% { transform: translateX(-50%) translateY(-18px) scale(1.6); opacity: 0.9; filter: blur(2px); }
+    100% { transform: translateX(-50%) translateY(-60px) scale(2.4); opacity: 0; filter: blur(6px); }
+}
+
+/* Wick after being blown */
+.wick.wick-char {
+    background: linear-gradient(#2b1b1b, #1a1212);
+    height: 12px;
+    border-radius: 2px;
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.45);
+}
+
+.message {
+    color: #ff6b8b;
+    font-size: 1.25rem; /* Marginally bigger font for better readability */
+    line-height: 1.6;
+    font-weight: 600;
+    margin: 10px 0 30px 0;
+}
+
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    align-items: center;
+}
+
+.btn {
+    background: #ff6b95;
+    color: white;
+    border: none;
+    padding: 15px 0;
+    border-radius: 30px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(255, 107, 149, 0.3);
+    width: 100%;
+}
+
+.btn:hover {
+    background: #ff4778;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 107, 149, 0.4);
+}
+
+.btn-surprise {
+    background: #fff0f3;
+    color: #ff4778;
+    border: 2px solid #ffccd7;
+    box-shadow: none;
+}
+
+.btn-surprise:hover {
+    background: #ffe3e8;
+}
+
+/* Decorative sparkles */
+.sparkle {
+    position: absolute;
+    font-size: 22px;
+    animation: blink 2s infinite ease-in-out;
+}
+.sp1 { top: 20px; left: 25px; color: #ffd700; }
+.sp2 { top: 50px; right: 25px; color: #ffd700; animation-delay: 1s; }
+.sp3 { bottom: 150px; left: 15px; animation-delay: 0.5s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.3; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    border-radius: 50%;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(105vh) rotate(720deg); }
+}

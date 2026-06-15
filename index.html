@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ece!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card-container">
+        <div class="birthday-card">
+            <!-- Cute Floating Sparkles -->
+            <div class="sparkle sp1">✨</div>
+            <div class="sparkle sp2">✨</div>
+            <div class="sparkle sp3">🌸</div>
+
+            <h1 class="title">🌸 Happy Birthday Ece &lt;3 🌸</h1>
+            
+            <!-- Made the cake frame bigger for the new plushie image -->
+            <div class="cake-frame">
+                <img src="jelly.jpg" alt="Cute Jellycat Birthday Cake" class="cake-img">
+                
+                <!-- Candle markup: wick + flame -->
+                <div class="candle" id="candle">
+                    <div class="wick"></div>
+                    <div class="flame"></div>
+                    <div class="smoke" aria-hidden="true"></div>
+                </div>
+
+                <!-- Glowing candle flame aura overlay -->
+                <div id="interactive-glow" class="glow-effect"></div>
+            </div>
+
+            <p class="message">Çoook iyi bir sınıf arkadaşıısın iyiki aynı sınıfa düşmüşüz umarım bu yaşın da çok güzel geçerr 💕</p>
+            
+            <div class="btn-group">
+                <button id="action-btn" class="btn" onclick="activateMic()">💨 Click to Blow Out Candle! 💨</button>
+                <button class="btn btn-surprise" onclick="celebrate()">Manual Confetti 🎉</button>
+            </div>
+        </div>
+    </div>
+    <div id="confetti-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
